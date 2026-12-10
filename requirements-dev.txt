@@ -3,4 +3,5 @@
 mlflow>=2.10
 pytest>=7
 httpx>=0.25
-ruff>=0.4
+# pinned so local lint and CI lint use exactly the same rules
+ruff==0.17.6
