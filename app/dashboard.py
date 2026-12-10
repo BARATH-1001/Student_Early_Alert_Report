@@ -63,8 +63,11 @@ if st.session_state.theme not in THEMES:  # segmented control can be cleared
 T = THEMES[st.session_state.theme]
 # Streamlit's own theme lives in its runtime config; apply it and rerun once on change so the
 # browser receives the new colours. (Config is per-process: fine for a single-user dashboard.)
+# Only write options that actually differ: on Streamlit Cloud every config write makes the
+# browser reload, so writing them on each run would reload the page forever.
 for key, value in T["streamlit"].items():
-    st._config.set_option(f"theme.{key}", value)
+    if st._config.get_option(f"theme.{key}") != value:
+        st._config.set_option(f"theme.{key}", value)
 if st.session_state.get("applied_theme") != st.session_state.theme:
     st.session_state.applied_theme = st.session_state.theme
     st.rerun()
