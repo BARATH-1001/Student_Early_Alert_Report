@@ -37,3 +37,8 @@ testpaths = ["tests"]
 [tool.ruff]
 line-length = 100
 target-version = "py310"
+src = ["src"]
+
+[tool.ruff.lint.isort]
+# our own package: always sorted as first-party, on any machine
+known-first-party = ["earlyalert"]
