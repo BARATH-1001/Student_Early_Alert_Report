@@ -1,6 +1,6 @@
 # EarlyAlert - predicting at-risk online learners by week 8
 
-![CI](https://github.com/<your-username>/earlyalert/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/BARATH-1001/Student_Early_Alert_Report/actions/workflows/ci.yml/badge.svg)](https://github.com/BARATH-1001/Student_Early_Alert_Report/actions/workflows/ci.yml)
 
 Online courses lose a large share of learners, and by the time a learner fails, it is too late
 to help. **EarlyAlert flags learners likely to fail or withdraw using only their first 8 weeks
