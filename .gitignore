@@ -1,5 +1,6 @@
 # raw/processed data (re-create with `python -m earlyalert download` + `features`)
-data/
+# leading slash = only the top-level data folder, NOT src/earlyalert/data (code)
+/data/
 
 # experiment tracking (local only)
 mlruns/
