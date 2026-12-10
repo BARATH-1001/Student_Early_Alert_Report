@@ -1,0 +1,18 @@
+# raw/processed data (re-create with `python -m earlyalert download` + `features`)
+data/
+
+# experiment tracking (local only)
+mlruns/
+mlflow.db
+
+# The trained model (models/model.joblib, ~1 MB) and reports/ ARE committed on purpose,
+# so the dashboard can be deployed without re-running the pipeline.
+
+# python
+__pycache__/
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/

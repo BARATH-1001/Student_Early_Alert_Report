@@ -1,0 +1,6 @@
+# Everything for development: runtime + experiment tracking + tests + lint.
+-r requirements.txt
+mlflow>=2.10
+pytest>=7
+httpx>=0.25
+ruff>=0.4

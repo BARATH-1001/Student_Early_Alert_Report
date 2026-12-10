@@ -1,0 +1,4 @@
+# Colours for the Light and Dark themes live in app/dashboard.py (THEMES),
+# so users can switch between them from the sidebar.
+[browser]
+gatherUsageStats = false

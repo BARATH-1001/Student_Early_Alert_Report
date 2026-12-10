@@ -1,0 +1,47 @@
+# EarlyAlert configuration. All paths are relative to the project root.
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  # OULAD mirrors, tried in order (licence: CC-BY 4.0, Open University)
+  urls:
+    - https://archive.ics.uci.edu/static/public/349/open+university+learning+analytics+dataset.zip
+    - https://analyse.kmi.open.ac.uk/open_dataset/download
+
+features:
+  # Predict using only what is known by day 56 (end of week 8, ~20% into a course).
+  # Chosen from `python -m earlyalert cutoffs`: ROC-AUC 0.77 at week 4 -> 0.82 at week 8,
+  # while leaving ~80% of the course for mentors to intervene.
+  cutoff_day: 56
+
+# Time-based split by course presentation (B = February start, J = October start).
+# Train on all past semesters (module CCC only starts in 2014B, so it must be included),
+# hold out a stratified 20% of them for model selection + threshold tuning,
+# and test on the most recent semester, which the model never sees.
+split:
+  train: ["2013B", "2013J", "2014B"]
+  val_fraction: 0.2
+  test: ["2014J"]
+
+model:
+  # Business rule: catch at least 80% of at-risk learners, then maximise precision.
+  target_recall: 0.80
+  random_state: 42
+  lgbm:  # best of a random search on the validation set (see README)
+    n_estimators: 600
+    learning_rate: 0.02
+    num_leaves: 15
+    min_child_samples: 20
+    subsample: 0.8
+    subsample_freq: 1
+    colsample_bytree: 0.8
+    reg_lambda: 0.0
+
+paths:
+  model: models/model.joblib
+  reports: reports
+
+mlflow:
+  enabled: true
+  tracking_uri: sqlite:///mlflow.db
+  experiment: earlyalert
