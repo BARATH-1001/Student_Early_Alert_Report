@@ -18,4 +18,16 @@ jobs:
       - name: Lint
         run: ruff check --output-format=github src tests app
       - name: Tests (full pipeline on synthetic OULAD-format data)
-        run: pytest -q
+        run: |
+          set -o pipefail
+          pytest -q 2>&1 | tee pytest.log
+      - name: Show test failure as an annotation
+        if: failure()
+        run: |
+          python - <<'EOF'
+          import pathlib
+          p = pathlib.Path("pytest.log")
+          text = p.read_text()[-6000:] if p.exists() else "no pytest.log"
+          esc = text.replace("%", "%25").replace("\r", "").replace("\n", "%0A")
+          print(f"::error title=pytest output::{esc}")
+          EOF
