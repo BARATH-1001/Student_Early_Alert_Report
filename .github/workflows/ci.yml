@@ -16,6 +16,6 @@ jobs:
       - name: Install
         run: pip install -r requirements-dev.txt
       - name: Lint
-        run: ruff check src tests app
+        run: ruff check --output-format=github src tests app
       - name: Tests (full pipeline on synthetic OULAD-format data)
         run: pytest -q
