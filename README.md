@@ -7,7 +7,7 @@ to help. **EarlyAlert flags learners likely to fail or withdraw using only their
 of activity** (about 80% of the course is still ahead), explains *why* for each learner, and
 gives mentors a prioritised call list.
 
-> **Live demo:** _add your Streamlit Cloud / Hugging Face link here_
+> **Live demo:** https://student-early-alert-report.streamlit.app/
 
 | | |
 |---|---|
